@@ -38,6 +38,12 @@ MainWindowCtrl::MainWindowCtrl(QMainWindow* mainWindow,
   this->mainWindow = mainWindow;
   this->uiMainWindow = uiMainWindow;
 
+  // Set the menu bar before setting the central widget
+  if (uiMainWindow->menubar) {
+    mainWindow->setMenuBar(uiMainWindow->menubar);
+    uiMainWindow->menubar->show();
+  }
+
   SoQt::init(mainWindow);
   SoDB::init();
 
