@@ -6,7 +6,9 @@
 ################################################################################
 
 # Modern CMake for Qt6, SoQt, and Coin3D
+
 cmake_minimum_required(VERSION 3.16)
+set(CMAKE_AUTOMOC ON)
 
 find_package(Qt6 COMPONENTS Widgets OpenGL REQUIRED)
 find_package(Coin3D REQUIRED)
@@ -58,4 +60,5 @@ target_link_libraries(Qiew PRIVATE
 
 target_include_directories(Qiew PRIVATE
 	${CMAKE_CURRENT_BINARY_DIR}
+	${CMAKE_CURRENT_BINARY_DIR}/..
 )
