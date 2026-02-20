@@ -100,3 +100,22 @@ if(UNIX AND NOT APPLE)
 		install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/Resources/Linux/Qiew.png DESTINATION share/pixmaps)
 	endif()
 endif()
+
+# Windows-specific install and resource integration
+if(WIN32)
+	# Add Windows resource file if it exists
+	set(WIN_RC "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Windows/Qiew.rc")
+	if(EXISTS "${WIN_RC}")
+		target_sources(Qiew PRIVATE ${WIN_RC})
+	endif()
+
+	# Set application icon if .ico exists
+	set(WIN_ICO "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Windows/Qiew.ico")
+	if(EXISTS "${WIN_ICO}")
+		# No direct CMake property for .ico, but .rc will reference it
+		install(FILES ${WIN_ICO} DESTINATION .)
+	endif()
+
+	# Install the executable
+	install(TARGETS Qiew RUNTIME DESTINATION bin)
+endif()
